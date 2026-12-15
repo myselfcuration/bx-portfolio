@@ -1,6 +1,6 @@
 # 프로젝트 상세에서 목록으로 복귀하기 · 수정 전후 확인
 
-**결과** — 배포본에서 발생한 선택 초기화를 수정했다. 로컬 빌드에서 데스크톱과 모바일 폭 모두 통과했다.
+**결과** — 배포본에서 발생한 선택 초기화를 수정했다. 로컬 빌드와 수정 후 공개 사이트에서 데스크톱과 모바일 폭 모두 통과했다.
 
 ## 수정 전
 
@@ -79,4 +79,33 @@ View Projects → Pause → Next 2회 → 마이셀프큐레이션 신규 브랜
 ![마이셀프큐레이션 복귀 후 유지](mobile-return.jpg)
 ![모바일 자동 전환 재개](mobile-play.jpg)
 
-**미확인** — 실물 휴대폰, 브라우저 뒤로 가기, 수정 후 GitHub Pages 환경. 이번 확인은 All Projects를 통한 복귀에 한정했다.
+**미확인** — 실물 휴대폰, 브라우저 뒤로 가기. 이번 확인은 All Projects를 통한 복귀에 한정했다.
+
+## GitHub Pages 공개 사이트 재확인 · 2026-12-15
+
+[배포 성공 기록](https://github.com/myselfcuration/bx-portfolio/actions/runs/49497626484) · [코드 f50c6c1](https://github.com/myselfcuration/bx-portfolio/commit/f50c6c1) · [공개 사이트](https://myselfcuration.github.io/bx-portfolio/)
+
+각 조건에서 공개 홈을 새로고침했다. 별도 저장 없이 같은 탭에서 All Projects로 돌아왔다. 복귀 직후와 자동 전환 주기 4초가 지난 뒤의 첫 카드를 비교했다. 두 조건 모두 실제 프로젝트 링크를 사용했다. 모바일은 브라우저 화면 크기로 검증했고 실물 기기는 미확인이다.
+
+| 조건과 선택 값 | 기대 | 수정 전 공개본 | 수정 후 공개본에서 직접 본 결과 |
+| --- | --- | --- | --- |
+| 1440 × 900px · 산산기어 | 선택 카드가 맨 왼쪽에 유지되고 Play로 재생 | 시에라아웃도어로 초기화 | 복귀 직후와 약 4.6초 뒤 산산기어 유지. Play 후 시에라아웃도어가 맨 왼쪽에 표시됨. 통과 |
+| 390 × 844px · 마이셀프큐레이션 | 같은 카드가 잘림 없이 유지되고 Play로 재생 | 미확인 | 복귀 직후와 약 24초 뒤 마이셀프큐레이션 유지. 제목과 버튼이 모두 보였고 Play 후 시에라아웃도어로 이동. 통과 |
+
+### 데스크톱 실행과 증거
+
+View Projects → Pause → Next 1회 → 산산기어 UX/UI 리뉴얼 → All Projects → 유지 확인 → Play
+
+![산산기어 첫 위치](live-desktop-selection.jpg)
+![산산기어 상세](live-desktop-detail.jpg)
+![복귀 후 산산기어 유지](live-desktop-return.jpg)
+![재생 후 카드 이동](live-desktop-play.jpg)
+
+### 모바일 폭 실행과 증거
+
+View Projects → Pause → Next 2회 → 마이셀프큐레이션 신규 브랜드 런칭 → All Projects → 유지 확인 → Play
+
+![마이셀프큐레이션 선택](live-mobile-selection.jpg)
+![마이셀프큐레이션 상세](live-mobile-detail.jpg)
+![복귀 후 마이셀프큐레이션 유지](live-mobile-return.jpg)
+![재생 후 카드 이동](live-mobile-play.jpg)
