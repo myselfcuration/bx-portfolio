@@ -9,7 +9,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   return (
     <article className="wrap project-detail">
       <header className="project-intro">
-        <TextLink to="/#work" className="quiet-link" lang="en">All Projects</TextLink>
+        <TextLink to="/#work" state={{ projectId: id }} className="quiet-link" lang="en">All Projects</TextLink>
         <p className="eyebrow" lang="en">{category}</p>
         <h1>{title}</h1>
         <div className="project-summary">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router';
 import { useReducedMotion } from 'motion/react';
 import { projects } from '../data/projects';
 import { Button } from './Button';
@@ -9,9 +10,11 @@ const duration = 460;
 const wrapIndex = (index: number) => (index + projects.length) % projects.length;
 
 export function ProjectCarousel() {
-  const [index, setIndex] = useState(0);
+  const { state } = useLocation();
+  const restoredIndex = projects.findIndex((project) => project.id === state?.projectId);
+  const [index, setIndex] = useState(Math.max(0, restoredIndex));
   const [direction, setDirection] = useState<1 | -1 | null>(null);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(restoredIndex >= 0);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const reducedMotion = useReducedMotion();
