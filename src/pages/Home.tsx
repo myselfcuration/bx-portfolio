@@ -1,14 +1,22 @@
 import { ProjectCarousel } from '../components/ProjectCarousel';
 import { TextLink } from '../components/TextLink';
+import { sierraProject } from '../data/projects';
+import { sierraVisual } from '../data/projectVisuals';
 
 export function Home() {
   return (
     <>
       <section className="hero" aria-labelledby="intro">
+        <img className="hero-visual" {...sierraVisual} sizes="(max-width: 640px) 1600px, 100vw" alt="" fetchPriority="high" />
         <div className="wrap hero-copy">
           <p className="eyebrow">김영훈 · BX 디자이너</p>
-          <h1 id="intro">어떤 브랜드로 기억될지 고민하고,<br className="hero-desktop-break" />{' '}그 인상을 만드는 접점을 디자인합니다.</h1>
-          <TextLink to="/#work" className="button button-primary" lang="en">View Projects</TextLink>
+          <h1 id="intro">사용자가 어디서 막히는지 살피고, 쓰기 편한 브랜드 경험을 설계합니다.</h1>
+          <div className="hero-actions">
+            <TextLink to="/#work" state={{ fromHomeHero: true }} className="button hero-primary">프로젝트 전체 보기</TextLink>
+            <TextLink to={`/projects/${sierraProject.id}`} className="hero-feature quiet-link">
+              {sierraProject.title} 보기 <span aria-hidden="true">→</span>
+            </TextLink>
+          </div>
         </div>
       </section>
       <section id="work" className="wrap project-section" aria-labelledby="work-heading" tabIndex={-1}>

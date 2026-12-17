@@ -6,7 +6,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { domAnimation, LazyMotion, useReducedMotion } from 'motion/react';
 import * as m from "motion/react-m";
-import { BrowserRouter, Route, Routes, useLocation, useParams } from 'react-router';
+import { BrowserRouter, Route, Routes, useLocation, useNavigationType, useParams } from 'react-router';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { TextLink } from './components/TextLink';
@@ -31,10 +31,13 @@ function ProjectRoute() {
 }
 
 function App() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key, state } = useLocation();
+  const navigationType = useNavigationType();
+  const reduceMotion = useReducedMotion();
   const previousLocation = useRef({ pathname, hash });
   const pagePath = pathname.replace(/\/$/, "") || "/";
   const projectTitle = projects.find(({ id }) => pagePath === `/projects/${id}`)?.title;
+  const heroScrollKey = pagePath === '/' && hash === '#work' && state?.fromHomeHero && navigationType !== 'POP' ? key : null;
 
   useLayoutEffect(() => {
     const pageTitle = projectTitle ?? (pagePath === '/contact' ? 'Contact' : null);
@@ -44,16 +47,19 @@ function App() {
     previousLocation.current = { pathname, hash };
 
     const target = hash && document.getElementById(hash.slice(1));
-    if (target) {
+    if (target && heroScrollKey) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    } else if (target) {
       target.scrollIntoView();
       if (changedPage) target.focus({ preventScroll: true });
     } else if (changedPage || clearedHash) {
       window.scrollTo(0, 0);
       document.getElementById('content')?.focus({ preventScroll: true });
     }
-  }, [hash, pathname, pagePath, projectTitle]);
+  }, [hash, pathname, pagePath, projectTitle, heroScrollKey, reduceMotion]);
 
-  const reduceMotion = useReducedMotion();
+  const animateEntrance = !reduceMotion && pagePath !== '/' && !projectTitle;
 
   return (
     <>
@@ -63,9 +69,9 @@ function App() {
         id="content"
         tabIndex={-1}
         key={pathname}
-        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+        initial={animateEntrance ? { opacity: 0, y: 12 } : false}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reduceMotion ? 0 : 0.4, ease: 'easeOut' }}
+        transition={{ duration: animateEntrance ? 0.4 : 0, ease: 'easeOut' }}
       >
         <Routes>
           <Route index element={<Home />} />
