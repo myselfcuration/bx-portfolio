@@ -38,7 +38,11 @@ export function Home() {
               className="hero-motion-toggle"
               onClick={() => setMotionPaused(!motionPaused)}
             >
-              {motionPaused ? '모션 재생' : '모션 멈추기'}
+              <span
+                aria-hidden="true"
+                className={`hero-motion-icon ${motionPaused ? 'hero-motion-icon--play' : 'hero-motion-icon--pause'}`}
+              />
+              <span>{motionPaused ? '모션 재생' : '모션 일시정지'}</span>
             </button>
           </div>
         </div>
