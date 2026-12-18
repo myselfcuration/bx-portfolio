@@ -175,17 +175,26 @@ main { flex: 1; }
   border-radius: 9px;
   background: white;
   box-shadow: 0 12px 30px rgb(42 50 35 / 16%);
-  transition: box-shadow 180ms ease;
+  transition: box-shadow 180ms ease, scale 180ms ease;
 }
-.hero-mockup:hover, .hero-mockup:focus-visible {
+.hero-mockup:focus-visible {
   box-shadow: 0 16px 36px rgb(42 50 35 / 28%);
 }
-.hero-object:hover, .hero-object:focus-within { z-index: 4; }
+.hero-object:has(> .hero-mockup:focus-visible) { z-index: 4; }
 
 @media (hover: hover) {
-  .hero-object:hover { animation-play-state: paused; }
+  .hero-object:has(> .hero-mockup:hover) {
+    z-index: 5;
+    animation-play-state: paused;
+  }
+  .hero-mockup:hover {
+    box-shadow: 0 16px 36px rgb(42 50 35 / 28%);
+  }
 }
-.hero-object:focus-within,
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-mockup:hover { scale: 1.035; }
+}
+.hero-object:has(> .hero-mockup:focus-visible),
 .hero-stage[data-paused="true"] .hero-object { animation-play-state: paused; }
 .hero-window-bar { grid-area: 1 / 1; display: flex; gap: 5px; padding: 8px 10px; }
 .hero-window-bar i { width: clamp(7px, 1vw, 11px); aspect-ratio: 1; border-radius: 50%; background: #ff5f57; }
