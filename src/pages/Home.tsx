@@ -1,21 +1,45 @@
+import { useState } from 'react';
 import { ProjectCarousel } from '../components/ProjectCarousel';
 import { TextLink } from '../components/TextLink';
-import { sierraProject } from '../data/projects';
-import { sierraVisual } from '../data/projectVisuals';
+import { projects } from '../data/projects';
+import { projectVisuals } from '../data/projectVisuals';
 
 export function Home() {
+  const [motionPaused, setMotionPaused] = useState(false);
+
   return (
     <>
       <section className="hero" aria-labelledby="intro">
-        <img className="hero-visual" {...sierraVisual} sizes="(max-width: 640px) 1600px, 100vw" alt="" fetchPriority="high" />
-        <div className="wrap hero-copy">
-          <p className="eyebrow">김영훈 · BX 디자이너</p>
-          <h1 id="intro">사용자가 어디서 막히는지 살피고, 쓰기 편한 브랜드 경험을 설계합니다.</h1>
-          <div className="hero-actions">
-            <TextLink to="/#work" state={{ fromHomeHero: true }} className="button hero-primary">프로젝트 전체 보기</TextLink>
-            <TextLink to={`/projects/${sierraProject.id}`} className="hero-feature quiet-link">
-              {sierraProject.title} 보기 <span aria-hidden="true">→</span>
-            </TextLink>
+        <div className="wrap hero-layout">
+          <div className="hero-copy">
+            <p className="eyebrow">김영훈 · BX 디자이너</p>
+            <h1 id="intro">사용자가 어디서 막히는지 살피고, 쓰기 편한 브랜드 경험을 설계합니다.</h1>
+            <TextLink to="/#work" state={{ fromHomeHero: true }} className="button button-primary">프로젝트 전체 보기</TextLink>
+          </div>
+          <div className="hero-showcase">
+            <ul className="hero-stage" data-paused={motionPaused} aria-label="대표 프로젝트 미리보기">
+              {projects.map((project) => {
+                const visual = projectVisuals[project.id];
+                if (!visual) return null;
+
+                return (
+                  <li key={project.id} className={`hero-object hero-object--${project.id}`}>
+                    <TextLink to={`/projects/${project.id}`} className="hero-mockup">
+                      <span className="hero-window-bar" aria-hidden="true"><i /><i /><i /></span>
+                      <img {...visual} sizes="(max-width: 640px) 180px, 420px" alt="" />
+                      <span className="hero-mockup-title">{project.title}</span>
+                    </TextLink>
+                  </li>
+                );
+              })}
+            </ul>
+            <button
+              type="button"
+              className="hero-motion-toggle"
+              onClick={() => setMotionPaused(!motionPaused)}
+            >
+              {motionPaused ? '모션 재생' : '모션 멈추기'}
+            </button>
           </div>
         </div>
       </section>
